@@ -1,0 +1,47 @@
+{
+  "suite": "api",
+  "target": "<variant>",
+  "files": [
+    "api-delivery.test.mjs"
+  ],
+  "tests": 8,
+  "pass": 7,
+  "fail": 1,
+  "skipped": 0,
+  "exit_code": 1,
+  "duration_ms": 12646,
+  "cases": [
+    {
+      "ok": true,
+      "name": "delivery: dispatcher routes only prepared orders, preserves order and can reorder stops"
+    },
+    {
+      "ok": false,
+      "name": "delivery: drivers only see their own routes and cannot read or depart another route"
+    },
+    {
+      "ok": true,
+      "name": "delivery: depart moves prepared orders out for delivery and a second depart is rejected"
+    },
+    {
+      "ok": true,
+      "name": "delivery: signature code is visible only to the subscriber and wrong codes are denied and audited"
+    },
+    {
+      "ok": true,
+      "name": "delivery: correct one-time code signs once with only synthetic receipt data"
+    },
+    {
+      "ok": true,
+      "name": "delivery: concurrent driver code and subscriber confirmation allow exactly one signature"
+    },
+    {
+      "ok": true,
+      "name": "delivery: reject and reschedule need reasons; dispatcher redelivers the same weekly order without creating a new one"
+    },
+    {
+      "ok": true,
+      "name": "delivery: delivery validation rejects missing confirmation, cross-subscriber confirmation and other drivers"
+    }
+  ]
+}

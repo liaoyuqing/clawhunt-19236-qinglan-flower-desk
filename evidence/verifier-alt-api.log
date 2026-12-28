@@ -1,0 +1,211 @@
+target=alt-app | suite=api | files=api-baseline.test.mjs,api-delivery.test.mjs,api-gifts.test.mjs,api-inventory.test.mjs,api-scheduling.test.mjs | exit_code=0 | tests=33 | pass=33 | fail=0 | skipped=0 | duration_ms=45733
+
+TAP version 13
+# Subtest: baseline: health is public and protected endpoints demand a session
+ok 1 - baseline: health is public and protected endpoints demand a session
+  ---
+  duration_ms: 2214.9275
+  type: 'test'
+  ...
+# Subtest: baseline: login, me and logout keep the legacy session flow
+ok 2 - baseline: login, me and logout keep the legacy session flow
+  ---
+  duration_ms: 48.724
+  type: 'test'
+  ...
+# Subtest: baseline: plans and meta remain readable for every role
+ok 3 - baseline: plans and meta remain readable for every role
+  ---
+  duration_ms: 58.8254
+  type: 'test'
+  ...
+# Subtest: baseline: weekly calendar lists 54 seeded orders and subscribers only see their own
+ok 4 - baseline: weekly calendar lists 54 seeded orders and subscribers only see their own
+  ---
+  duration_ms: 51.1793
+  type: 'test'
+  ...
+# Subtest: baseline: order detail is readable by its owner and denied to another subscriber
+ok 5 - baseline: order detail is readable by its owner and denied to another subscriber
+  ---
+  duration_ms: 29.7277
+  type: 'test'
+  ...
+# Subtest: baseline: read-only inventory keeps batches and marks expired or blocked stock unusable
+ok 6 - baseline: read-only inventory keeps batches and marks expired or blocked stock unusable
+  ---
+  duration_ms: 43.3403
+  type: 'test'
+  ...
+# Subtest: baseline: audit query is owner-only and starts from the seed entry
+ok 7 - baseline: audit query is owner-only and starts from the seed entry
+  ---
+  duration_ms: 30.2958
+  type: 'test'
+  ...
+# Subtest: delivery: dispatcher routes only prepared orders, preserves order and can reorder stops
+ok 8 - delivery: dispatcher routes only prepared orders, preserves order and can reorder stops
+  ---
+  duration_ms: 2570.2501
+  type: 'test'
+  ...
+# Subtest: delivery: drivers only see their own routes and cannot read or depart another route
+ok 9 - delivery: drivers only see their own routes and cannot read or depart another route
+  ---
+  duration_ms: 106.6789
+  type: 'test'
+  ...
+# Subtest: delivery: depart moves prepared orders out for delivery and a second depart is rejected
+ok 10 - delivery: depart moves prepared orders out for delivery and a second depart is rejected
+  ---
+  duration_ms: 67.7012
+  type: 'test'
+  ...
+# Subtest: delivery: signature code is visible only to the subscriber and wrong codes are denied and audited
+ok 11 - delivery: signature code is visible only to the subscriber and wrong codes are denied and audited
+  ---
+  duration_ms: 83.3759
+  type: 'test'
+  ...
+# Subtest: delivery: correct one-time code signs once with only synthetic receipt data
+ok 12 - delivery: correct one-time code signs once with only synthetic receipt data
+  ---
+  duration_ms: 62.8431
+  type: 'test'
+  ...
+# Subtest: delivery: concurrent driver code and subscriber confirmation allow exactly one signature
+ok 13 - delivery: concurrent driver code and subscriber confirmation allow exactly one signature
+  ---
+  duration_ms: 102.433
+  type: 'test'
+  ...
+# Subtest: delivery: reject and reschedule need reasons; dispatcher redelivers the same weekly order without creating a new one
+ok 14 - delivery: reject and reschedule need reasons; dispatcher redelivers the same weekly order without creating a new one
+  ---
+  duration_ms: 223.0178
+  type: 'test'
+  ...
+# Subtest: delivery: delivery validation rejects missing confirmation, cross-subscriber confirmation and other drivers
+ok 15 - delivery: delivery validation rejects missing confirmation, cross-subscriber confirmation and other drivers
+  ---
+  duration_ms: 128.9119
+  type: 'test'
+  ...
+# Subtest: gift: designs are original and a subscriber can send a card only for their own undeparted weekly order
+ok 16 - gift: designs are original and a subscriber can send a card only for their own undeparted weekly order
+  ---
+  duration_ms: 3832.8939
+  type: 'test'
+  ...
+# Subtest: gift: recipient sees only cards addressed to them and third parties are denied
+ok 17 - gift: recipient sees only cards addressed to them and third parties are denied
+  ---
+  duration_ms: 115.303
+  type: 'test'
+  ...
+# Subtest: gift: sent cards are immutable, revoke hides them and resend creates a new card linked to the old one
+ok 18 - gift: sent cards are immutable, revoke hides them and resend creates a new card linked to the old one
+  ---
+  duration_ms: 234.4438
+  type: 'test'
+  ...
+# Subtest: gift: after departure neither new cards nor resends are accepted, and audit exposes no message content or session token
+ok 19 - gift: after departure neither new cards nor resends are accepted, and audit exposes no message content or session token
+  ---
+  duration_ms: 130.0414
+  type: 'test'
+  ...
+# Subtest: inventory: picking deducts expiry-first and the same weekly order posts only once
+ok 20 - inventory: picking deducts expiry-first and the same weekly order posts only once
+  ---
+  duration_ms: 3047.6415
+  type: 'test'
+  ...
+# Subtest: inventory: insufficient stock rolls back the whole pick and lists every missing item
+ok 21 - inventory: insufficient stock rolls back the whole pick and lists every missing item
+  ---
+  duration_ms: 140.4198
+  type: 'test'
+  ...
+# Subtest: inventory: waste and adjustment require a reason, append ledger rows and never rewrite history
+ok 22 - inventory: waste and adjustment require a reason, append ledger rows and never rewrite history
+  ---
+  duration_ms: 119.64
+  type: 'test'
+  ...
+# Subtest: inventory: fresh inbound makes a blocked-by-stock order pickable, while expired and blocked batches stay excluded
+ok 23 - inventory: fresh inbound makes a blocked-by-stock order pickable, while expired and blocked batches stay excluded
+  ---
+  duration_ms: 103.8729
+  type: 'test'
+  ...
+# Subtest: inventory: every batch balance equals the sum of its immutable ledger rows
+ok 24 - inventory: every batch balance equals the sum of its immutable ledger rows
+  ---
+  duration_ms: 49.5824
+  type: 'test'
+  ...
+# Subtest: inventory: concurrent picking cannot oversell the last batches
+ok 25 - inventory: concurrent picking cannot oversell the last batches
+  ---
+  duration_ms: 244.4062
+  type: 'test'
+  ...
+# Subtest: rbac: only florists may post stock movements and named roles may read inventory
+ok 26 - rbac: only florists may post stock movements and named roles may read inventory
+  ---
+  duration_ms: 111.7705
+  type: 'test'
+  ...
+# Subtest: schedule: generated orders are unique and idempotent under repeated and concurrent generation
+ok 27 - schedule: generated orders are unique and idempotent under repeated and concurrent generation
+  ---
+  duration_ms: 2802.9443
+  type: 'test'
+  ...
+# Subtest: schedule: pause and skip block generation before cutoff, release restores only before cutoff
+ok 28 - schedule: pause and skip block generation before cutoff, release restores only before cutoff
+  ---
+  duration_ms: 137.0488
+  type: 'test'
+  ...
+# Subtest: schedule: passed cutoff rejects hold changes and never backfills missed weeks
+ok 29 - schedule: passed cutoff rejects hold changes and never backfills missed weeks
+  ---
+  duration_ms: 162.154
+  type: 'test'
+  ...
+# Subtest: rbac: support cannot create holds, cancel or choose retention on behalf of a subscriber
+ok 30 - rbac: support cannot create holds, cancel or choose retention on behalf of a subscriber
+  ---
+  duration_ms: 81.3822
+  type: 'test'
+  ...
+# Subtest: cancel: subscriber confirmation is mandatory and only future uncut weeks are stopped
+ok 31 - cancel: subscriber confirmation is mandatory and only future uncut weeks are stopped
+  ---
+  duration_ms: 97.9345
+  type: 'test'
+  ...
+# Subtest: retention: display, staff contact and subscriber choice are logged separately without preselection
+ok 32 - retention: display, staff contact and subscriber choice are logged separately without preselection
+  ---
+  duration_ms: 180.4446
+  type: 'test'
+  ...
+# Subtest: audit: log is append-only at the API surface and never stores session tokens
+ok 33 - audit: log is append-only at the API surface and never stores session tokens
+  ---
+  duration_ms: 36.9869
+  type: 'test'
+  ...
+1..33
+# tests 33
+# suites 0
+# pass 33
+# fail 0
+# cancelled 0
+# skipped 0
+# optional 0
+# duration_ms 45208.6849
+

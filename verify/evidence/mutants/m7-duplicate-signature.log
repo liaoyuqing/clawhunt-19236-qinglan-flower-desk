@@ -1,0 +1,112 @@
+target=<variant> | suite=api | files=api-delivery.test.mjs | exit_code=1 | tests=8 | pass=5 | fail=3 | skipped=0 | duration_ms=15334
+
+TAP version 13
+# Subtest: delivery: dispatcher routes only prepared orders, preserves order and can reorder stops
+ok 1 - delivery: dispatcher routes only prepared orders, preserves order and can reorder stops
+  ---
+  duration_ms: 9424.8622
+  type: 'test'
+  ...
+# Subtest: delivery: drivers only see their own routes and cannot read or depart another route
+ok 2 - delivery: drivers only see their own routes and cannot read or depart another route
+  ---
+  duration_ms: 141.5021
+  type: 'test'
+  ...
+# Subtest: delivery: depart moves prepared orders out for delivery and a second depart is rejected
+ok 3 - delivery: depart moves prepared orders out for delivery and a second depart is rejected
+  ---
+  duration_ms: 63.1579
+  type: 'test'
+  ...
+# Subtest: delivery: signature code is visible only to the subscriber and wrong codes are denied and audited
+ok 4 - delivery: signature code is visible only to the subscriber and wrong codes are denied and audited
+  ---
+  duration_ms: 84.4789
+  type: 'test'
+  ...
+# Subtest: delivery: correct one-time code signs once with only synthetic receipt data
+not ok 5 - delivery: correct one-time code signs once with only synthetic receipt data
+  ---
+  duration_ms: 45.4028
+  type: 'test'
+  location: 'E:\\AI接单\\Clawhunt\\delivery\\work\\19236\\repo\\verify\\tests\\api-delivery.test.mjs:101:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    200 !== 409
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 409
+  actual: 200
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (/E:/AI%E6%8E%A5%E5%8D%95/Clawhunt/delivery/work/19236/repo/verify/tests/api-delivery.test.mjs:111:10)
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: delivery: concurrent driver code and subscriber confirmation allow exactly one signature
+not ok 6 - delivery: concurrent driver code and subscriber confirmation allow exactly one signature
+  ---
+  duration_ms: 109.0861
+  type: 'test'
+  location: 'E:\\AI接单\\Clawhunt\\delivery\\work\\19236\\repo\\verify\\tests\\api-delivery.test.mjs:121:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    3 !== 1
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 1
+  actual: 3
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (/E:/AI%E6%8E%A5%E5%8D%95/Clawhunt/delivery/work/19236/repo/verify/tests/api-delivery.test.mjs:133:10)
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: delivery: reject and reschedule need reasons; dispatcher redelivers the same weekly order without creating a new one
+not ok 7 - delivery: reject and reschedule need reasons; dispatcher redelivers the same weekly order without creating a new one
+  ---
+  duration_ms: 86.5184
+  type: 'test'
+  location: 'E:\\AI接单\\Clawhunt\\delivery\\work\\19236\\repo\\verify\\tests\\api-delivery.test.mjs:140:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    403 !== 409
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 409
+  actual: 403
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (/E:/AI%E6%8E%A5%E5%8D%95/Clawhunt/delivery/work/19236/repo/verify/tests/api-delivery.test.mjs:153:10)
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: delivery: delivery validation rejects missing confirmation, cross-subscriber confirmation and other drivers
+ok 8 - delivery: delivery validation rejects missing confirmation, cross-subscriber confirmation and other drivers
+  ---
+  duration_ms: 129.0382
+  type: 'test'
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 5
+# fail 3
+# cancelled 0
+# skipped 0
+# optional 0
+# duration_ms 14719.2053
+

@@ -1,0 +1,16 @@
+## run run-1
+PASS starts on a fresh temp database and loopback port :: health returned ok
+PASS subscriber reads own 9 seeded weekly orders :: status=200 count=9
+PASS week filter works on the legacy calendar :: status=200 count=1
+PASS florist reads 13 seeded batches :: status=200 batches=13
+PASS owner reads the seeded audit entry :: status=200
+PASS new feature endpoints are not implemented in the initial workspace :: hold=404 gifts=404 generate=404 routes=404
+## run run-2
+PASS starts on a fresh temp database and loopback port :: health returned ok
+PASS subscriber reads own 9 seeded weekly orders :: status=200 count=9
+PASS week filter works on the legacy calendar :: status=200 count=1
+PASS florist reads 13 seeded batches :: status=200 batches=13
+PASS owner reads the seeded audit entry :: status=200
+PASS new feature endpoints are not implemented in the initial workspace :: hold=404 gifts=404 generate=404 routes=404
+ok=true
+runtime={"node":"v22.22.2","python":"Python 3.12.10","os":"win32"}

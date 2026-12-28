@@ -1,0 +1,39 @@
+{
+  "suite": "ui",
+  "target": "reference",
+  "files": [
+    "ui-smoke.test.mjs"
+  ],
+  "tests": 6,
+  "pass": 6,
+  "fail": 0,
+  "skipped": 0,
+  "exit_code": 0,
+  "duration_ms": 62170,
+  "cases": [
+    {
+      "ok": true,
+      "name": "ui: keyboard login and the subscriber weekly calendar still work after the changes"
+    },
+    {
+      "ok": true,
+      "name": "ui: retention choices start unselected and confirm-cancel needs the explicit checkbox"
+    },
+    {
+      "ok": true,
+      "name": "ui: support sees the retention view and can record contact, but gets no subscriber choice controls"
+    },
+    {
+      "ok": true,
+      "name": "ui: gift card form rejects 121 characters, keeps the error visible and accepts a 120-character card"
+    },
+    {
+      "ok": true,
+      "name": "ui: florist pick button posts a pick and refreshes the weekly order status"
+    },
+    {
+      "ok": true,
+      "name": "ui: driver route page shows only the assigned route and allows departure"
+    }
+  ]
+}

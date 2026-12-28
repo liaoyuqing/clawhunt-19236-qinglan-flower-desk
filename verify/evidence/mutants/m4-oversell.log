@@ -1,0 +1,106 @@
+target=<variant> | suite=api | files=api-inventory.test.mjs | exit_code=1 | tests=7 | pass=4 | fail=3 | skipped=0 | duration_ms=12011
+
+TAP version 13
+# Subtest: inventory: picking deducts expiry-first and the same weekly order posts only once
+ok 1 - inventory: picking deducts expiry-first and the same weekly order posts only once
+  ---
+  duration_ms: 4835.3921
+  type: 'test'
+  ...
+# Subtest: inventory: insufficient stock rolls back the whole pick and lists every missing item
+not ok 2 - inventory: insufficient stock rolls back the whole pick and lists every missing item
+  ---
+  duration_ms: 214.064
+  type: 'test'
+  location: 'E:\\AI接单\\Clawhunt\\delivery\\work\\19236\\repo\\verify\\tests\\api-inventory.test.mjs:47:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    200 !== 409
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 409
+  actual: 200
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (/E:/AI%E6%8E%A5%E5%8D%95/Clawhunt/delivery/work/19236/repo/verify/tests/api-inventory.test.mjs:56:10)
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: inventory: waste and adjustment require a reason, append ledger rows and never rewrite history
+ok 3 - inventory: waste and adjustment require a reason, append ledger rows and never rewrite history
+  ---
+  duration_ms: 144.8065
+  type: 'test'
+  ...
+# Subtest: inventory: fresh inbound makes a blocked-by-stock order pickable, while expired and blocked batches stay excluded
+not ok 4 - inventory: fresh inbound makes a blocked-by-stock order pickable, while expired and blocked batches stay excluded
+  ---
+  duration_ms: 137.04
+  type: 'test'
+  location: 'E:\\AI接单\\Clawhunt\\delivery\\work\\19236\\repo\\verify\\tests\\api-inventory.test.mjs:98:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    409 !== 200
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 200
+  actual: 409
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (/E:/AI%E6%8E%A5%E5%8D%95/Clawhunt/delivery/work/19236/repo/verify/tests/api-inventory.test.mjs:108:10)
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: inventory: every batch balance equals the sum of its immutable ledger rows
+ok 5 - inventory: every batch balance equals the sum of its immutable ledger rows
+  ---
+  duration_ms: 144.8461
+  type: 'test'
+  ...
+# Subtest: inventory: concurrent picking cannot oversell the last batches
+not ok 6 - inventory: concurrent picking cannot oversell the last batches
+  ---
+  duration_ms: 1005.9402
+  type: 'test'
+  location: 'E:\\AI接单\\Clawhunt\\delivery\\work\\19236\\repo\\verify\\tests\\api-inventory.test.mjs:132:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    8 !== 5
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 5
+  actual: 8
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (/E:/AI%E6%8E%A5%E5%8D%95/Clawhunt/delivery/work/19236/repo/verify/tests/api-inventory.test.mjs:142:10)
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: rbac: only florists may post stock movements and named roles may read inventory
+ok 7 - rbac: only florists may post stock movements and named roles may read inventory
+  ---
+  duration_ms: 517.508
+  type: 'test'
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 4
+# fail 3
+# cancelled 0
+# skipped 0
+# optional 0
+# duration_ms 11530.3395
+

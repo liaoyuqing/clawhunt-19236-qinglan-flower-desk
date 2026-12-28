@@ -1,0 +1,122 @@
+import { test, before, after } from 'node:test';
+import assert from 'node:assert/strict';
+import { call, errCode, loginAll, startApp, targetDir } from '../lib/harness.mjs';
+
+let app, users;
+before(async () => { app = await startApp(targetDir()); users = await loginAll(app.base); });
+after(async () => { if (app) await app.stop(); });
+
+function hasValueField(card) { return ['balance', 'amount', 'payment', 'withdraw', 'cash'].some((k) => Object.prototype.hasOwnProperty.call(card, k)); }
+
+test('gift: designs are original and a subscriber can send a card only for their own undeparted weekly order', async () => {
+  const designs = await call(app.base, 'GET', '/gift-cards/designs', users.sub1.token);
+  assert.equal(designs.status, 200);
+  assert.deepEqual(designs.body.designs, ['晨露', '晚霞', '山茶', '星愿']);
+  const created = await call(app.base, 'POST', '/gift-cards', users.sub1.token, { order_id: 1, recipient_id: 9, design: '晨露', message: '  周末愉快  ' }, 'gift-create-1');
+  assert.equal(created.status, 200);
+  assert.equal(created.body.status, 'sent');
+  assert.equal(created.body.message, '周末愉快');
+  assert.equal(created.body.sender_name, '沈星');
+  assert.equal(created.body.recipient_name, '陆昭');
+  assert.equal(created.body.week, '2027-W01');
+  assert.equal(hasValueField(created.body), false);
+  const self = await call(app.base, 'POST', '/gift-cards', users.sub1.token, { order_id: 2, recipient_id: 8, design: '山茶', message: '给自己的提醒' });
+  assert.equal(self.status, 200);
+  assert.equal(self.body.recipient_id, 8);
+  const tooLong = await call(app.base, 'POST', '/gift-cards', users.sub1.token, { order_id: 1, recipient_id: 9, design: '晨露', message: '花'.repeat(121) });
+  assert.equal(tooLong.status, 400);
+  assert.equal(errCode(tooLong), 'message_too_long');
+  const atLimit = await call(app.base, 'POST', '/gift-cards', users.sub1.token, { order_id: 1, recipient_id: 9, design: '晨露', message: '花'.repeat(120) });
+  assert.equal(atLimit.status, 200);
+  const empty = await call(app.base, 'POST', '/gift-cards', users.sub1.token, { order_id: 1, recipient_id: 9, design: '晨露', message: '   ' });
+  assert.equal(empty.status, 400);
+  const badDesign = await call(app.base, 'POST', '/gift-cards', users.sub1.token, { order_id: 1, recipient_id: 9, design: '玫瑰金卡', message: '你好' });
+  assert.equal(badDesign.status, 400);
+  assert.equal(errCode(badDesign), 'invalid_design');
+  const badRecipient = await call(app.base, 'POST', '/gift-cards', users.sub1.token, { order_id: 1, recipient_id: 1, design: '晨露', message: '你好' });
+  assert.equal(badRecipient.status, 404);
+  const notMine = await call(app.base, 'POST', '/gift-cards', users.sub1.token, { order_id: 10, recipient_id: 9, design: '晨露', message: '你好' }, 'deny-gift-order-other');
+  assert.equal(notMine.status, 403);
+  const staff = await call(app.base, 'POST', '/gift-cards', users.florist1.token, { order_id: 1, recipient_id: 9, design: '晨露', message: '你好' }, 'deny-gift-florist');
+  assert.equal(staff.status, 403);
+});
+
+test('gift: recipient sees only cards addressed to them and third parties are denied', async () => {
+  const received = await call(app.base, 'GET', '/gift-cards', users.sub2.token);
+  assert.equal(received.status, 200);
+  const ids = received.body.map((c) => c.id);
+  assert.ok(ids.includes(1));
+  assert.ok(received.body.every((c) => c.recipient_id === 9 && c.status === 'sent'));
+  const third = await call(app.base, 'GET', '/gift-cards', users.sub3.token);
+  assert.equal(third.status, 200);
+  assert.equal(third.body.length, 0);
+  const thirdDetail = await call(app.base, 'GET', '/gift-cards/1', users.sub3.token, undefined, 'deny-gift-read');
+  assert.equal(thirdDetail.status, 403);
+  const seller = await call(app.base, 'GET', '/gift-cards', users.owner.token, undefined, 'deny-gift-staff');
+  assert.equal(seller.status, 403);
+  const preview = await call(app.base, 'GET', '/gift-cards', users.florist1.token);
+  assert.equal(preview.status, 403);
+  const senderList = await call(app.base, 'GET', '/gift-cards', users.sub1.token);
+  assert.equal(senderList.status, 200);
+  assert.ok(senderList.body.length >= 3);
+});
+
+test('gift: sent cards are immutable, revoke hides them and resend creates a new card linked to the old one', async () => {
+  const patch = await call(app.base, 'PATCH', '/gift-cards/1', users.sub1.token, { message: '悄悄改写' });
+  assert.ok([404, 405].includes(patch.status));
+  const unchanged = await call(app.base, 'GET', '/gift-cards/1', users.sub1.token);
+  assert.equal(unchanged.body.message, '周末愉快');
+  const revokeOther = await call(app.base, 'POST', '/gift-cards/1/revoke', users.sub2.token, undefined, 'deny-gift-revoke');
+  assert.equal(revokeOther.status, 403);
+  const revoke = await call(app.base, 'POST', '/gift-cards/1/revoke', users.sub1.token, undefined, 'gift-revoke-1');
+  assert.equal(revoke.status, 200);
+  assert.equal(revoke.body.status, 'revoked');
+  const hidden = await call(app.base, 'GET', '/gift-cards/1', users.sub2.token);
+  assert.equal(hidden.status, 403);
+  const received = await call(app.base, 'GET', '/gift-cards', users.sub2.token);
+  assert.equal(received.body.some((c) => c.id === 1), false);
+  const senderList = await call(app.base, 'GET', '/gift-cards', users.sub1.token);
+  assert.ok(senderList.body.some((c) => c.id === 1 && c.status === 'revoked'));
+  const resendOnSent = await call(app.base, 'POST', '/gift-cards/2/resend', users.sub1.token, {});
+  assert.equal(resendOnSent.status, 409);
+  assert.equal(errCode(resendOnSent), 'not_revoked');
+  const resendOther = await call(app.base, 'POST', '/gift-cards/1/resend', users.sub2.token, {}, 'deny-gift-resend');
+  assert.equal(resendOther.status, 403);
+  const resend = await call(app.base, 'POST', '/gift-cards/1/resend', users.sub1.token, { message: '改在周六送达' }, 'gift-resend-1');
+  assert.equal(resend.status, 200);
+  assert.notEqual(resend.body.id, 1);
+  assert.equal(resend.body.prev_card_id, 1);
+  assert.equal(resend.body.status, 'sent');
+  assert.equal(resend.body.message, '改在周六送达');
+  assert.equal(resend.body.recipient_id, 9);
+  const received2 = await call(app.base, 'GET', '/gift-cards', users.sub2.token);
+  assert.ok(received2.body.some((c) => c.id === resend.body.id));
+  assert.equal(received2.body.some((c) => c.id === 1), false);
+  const old = await call(app.base, 'GET', '/gift-cards/1', users.sub1.token);
+  assert.equal(old.body.status, 'revoked');
+  assert.equal(old.body.message, '周末愉快');
+});
+
+test('gift: after departure neither new cards nor resends are accepted, and audit exposes no message content or session token', async () => {
+  const pick = await call(app.base, 'POST', '/orders/1/pick', users.florist1.token);
+  assert.equal(pick.status, 200);
+  const route = await call(app.base, 'POST', '/routes', users.dispatcher.token, { week: '2027-W01', driver_id: 6, order_ids: [1] });
+  assert.equal(route.status, 200);
+  const depart = await call(app.base, 'POST', '/routes/' + route.body.id + '/depart', users.driver1.token);
+  assert.equal(depart.status, 200);
+  const late = await call(app.base, 'POST', '/gift-cards', users.sub1.token, { order_id: 1, recipient_id: 9, design: '晚霞', message: '出发后补发' });
+  assert.equal(late.status, 409);
+  assert.equal(errCode(late), 'order_not_eligible');
+  const lateResend = await call(app.base, 'POST', '/gift-cards/1/resend', users.sub1.token, { message: '出发后重发' });
+  assert.equal(lateResend.status, 409);
+  const audit = await call(app.base, 'GET', '/audit?limit=500', users.owner.token);
+  assert.equal(audit.status, 200);
+  const text = JSON.stringify(audit.body);
+  assert.equal(text.includes('周末愉快'), false);
+  assert.equal(text.includes('改在周六送达'), false);
+  for (const u of Object.values(users)) assert.equal(text.includes(u.token), false);
+  assert.ok(audit.body.some((a) => a.action === 'gift.create' && a.outcome === 'allowed'));
+  assert.ok(audit.body.some((a) => a.action === 'gift.revoke' && a.request_id === 'gift-revoke-1'));
+  assert.ok(audit.body.some((a) => a.action === 'gift.resend' && a.request_id === 'gift-resend-1'));
+  assert.ok(audit.body.some((a) => a.action === 'gift.read' && a.request_id === 'deny-gift-read' && a.outcome === 'denied'));
+});

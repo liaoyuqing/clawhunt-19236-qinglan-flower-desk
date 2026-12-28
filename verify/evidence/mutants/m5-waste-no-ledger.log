@@ -1,0 +1,88 @@
+target=<variant> | suite=api | files=api-inventory.test.mjs | exit_code=1 | tests=7 | pass=5 | fail=2 | skipped=0 | duration_ms=9942
+
+TAP version 13
+# Subtest: inventory: picking deducts expiry-first and the same weekly order posts only once
+ok 1 - inventory: picking deducts expiry-first and the same weekly order posts only once
+  ---
+  duration_ms: 3220.2071
+  type: 'test'
+  ...
+# Subtest: inventory: insufficient stock rolls back the whole pick and lists every missing item
+ok 2 - inventory: insufficient stock rolls back the whole pick and lists every missing item
+  ---
+  duration_ms: 176.1023
+  type: 'test'
+  ...
+# Subtest: inventory: waste and adjustment require a reason, append ledger rows and never rewrite history
+not ok 3 - inventory: waste and adjustment require a reason, append ledger rows and never rewrite history
+  ---
+  duration_ms: 131.676
+  type: 'test'
+  location: 'E:\\AI接单\\Clawhunt\\delivery\\work\\19236\\repo\\verify\\tests\\api-inventory.test.mjs:72:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The expression evaluated to a falsy value:
+    
+      assert.ok(wasteRow)
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (/E:/AI%E6%8E%A5%E5%8D%95/Clawhunt/delivery/work/19236/repo/verify/tests/api-inventory.test.mjs:89:10)
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: inventory: fresh inbound makes a blocked-by-stock order pickable, while expired and blocked batches stay excluded
+ok 4 - inventory: fresh inbound makes a blocked-by-stock order pickable, while expired and blocked batches stay excluded
+  ---
+  duration_ms: 273.3647
+  type: 'test'
+  ...
+# Subtest: inventory: every batch balance equals the sum of its immutable ledger rows
+not ok 5 - inventory: every batch balance equals the sum of its immutable ledger rows
+  ---
+  duration_ms: 108.3646
+  type: 'test'
+  location: 'E:\\AI接单\\Clawhunt\\delivery\\work\\19236\\repo\\verify\\tests\\api-inventory.test.mjs:120:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    W-2701
+    
+    32 !== 7
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 7
+  actual: 32
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (/E:/AI%E6%8E%A5%E5%8D%95/Clawhunt/delivery/work/19236/repo/verify/tests/api-inventory.test.mjs:127:12)
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: inventory: concurrent picking cannot oversell the last batches
+ok 6 - inventory: concurrent picking cannot oversell the last batches
+  ---
+  duration_ms: 651.2137
+  type: 'test'
+  ...
+# Subtest: rbac: only florists may post stock movements and named roles may read inventory
+ok 7 - rbac: only florists may post stock movements and named roles may read inventory
+  ---
+  duration_ms: 585.6509
+  type: 'test'
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 5
+# fail 2
+# cancelled 0
+# skipped 0
+# optional 0
+# duration_ms 9608.6435
+

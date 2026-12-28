@@ -1,0 +1,49 @@
+target=reference | suite=ui | files=ui-smoke.test.mjs | exit_code=0 | tests=6 | pass=6 | fail=0 | skipped=0 | duration_ms=62170
+
+TAP version 13
+# Subtest: ui: keyboard login and the subscriber weekly calendar still work after the changes
+ok 1 - ui: keyboard login and the subscriber weekly calendar still work after the changes
+  ---
+  duration_ms: 15196.0536
+  type: 'test'
+  ...
+# Subtest: ui: retention choices start unselected and confirm-cancel needs the explicit checkbox
+ok 2 - ui: retention choices start unselected and confirm-cancel needs the explicit checkbox
+  ---
+  duration_ms: 10547.5805
+  type: 'test'
+  ...
+# Subtest: ui: support sees the retention view and can record contact, but gets no subscriber choice controls
+ok 3 - ui: support sees the retention view and can record contact, but gets no subscriber choice controls
+  ---
+  duration_ms: 10959.9482
+  type: 'test'
+  ...
+# Subtest: ui: gift card form rejects 121 characters, keeps the error visible and accepts a 120-character card
+ok 4 - ui: gift card form rejects 121 characters, keeps the error visible and accepts a 120-character card
+  ---
+  duration_ms: 6198.1002
+  type: 'test'
+  ...
+# Subtest: ui: florist pick button posts a pick and refreshes the weekly order status
+ok 5 - ui: florist pick button posts a pick and refreshes the weekly order status
+  ---
+  duration_ms: 6534.2383
+  type: 'test'
+  ...
+# Subtest: ui: driver route page shows only the assigned route and allows departure
+ok 6 - ui: driver route page shows only the assigned route and allows departure
+  ---
+  duration_ms: 4105.8902
+  type: 'test'
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# optional 0
+# duration_ms 60435.4056
+

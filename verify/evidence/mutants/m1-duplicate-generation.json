@@ -1,0 +1,43 @@
+{
+  "suite": "api",
+  "target": "<variant>",
+  "files": [
+    "api-scheduling.test.mjs"
+  ],
+  "tests": 7,
+  "pass": 2,
+  "fail": 5,
+  "skipped": 0,
+  "exit_code": 1,
+  "duration_ms": 13885,
+  "cases": [
+    {
+      "ok": false,
+      "name": "schedule: generated orders are unique and idempotent under repeated and concurrent generation"
+    },
+    {
+      "ok": false,
+      "name": "schedule: pause and skip block generation before cutoff, release restores only before cutoff"
+    },
+    {
+      "ok": false,
+      "name": "schedule: passed cutoff rejects hold changes and never backfills missed weeks"
+    },
+    {
+      "ok": true,
+      "name": "rbac: support cannot create holds, cancel or choose retention on behalf of a subscriber"
+    },
+    {
+      "ok": false,
+      "name": "cancel: subscriber confirmation is mandatory and only future uncut weeks are stopped"
+    },
+    {
+      "ok": false,
+      "name": "retention: display, staff contact and subscriber choice are logged separately without preselection"
+    },
+    {
+      "ok": true,
+      "name": "audit: log is append-only at the API surface and never stores session tokens"
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "suite": "api",
+  "target": "<variant>",
+  "files": [
+    "api-inventory.test.mjs"
+  ],
+  "tests": 7,
+  "pass": 5,
+  "fail": 2,
+  "skipped": 0,
+  "exit_code": 1,
+  "duration_ms": 9942,
+  "cases": [
+    {
+      "ok": true,
+      "name": "inventory: picking deducts expiry-first and the same weekly order posts only once"
+    },
+    {
+      "ok": true,
+      "name": "inventory: insufficient stock rolls back the whole pick and lists every missing item"
+    },
+    {
+      "ok": false,
+      "name": "inventory: waste and adjustment require a reason, append ledger rows and never rewrite history"
+    },
+    {
+      "ok": true,
+      "name": "inventory: fresh inbound makes a blocked-by-stock order pickable, while expired and blocked batches stay excluded"
+    },
+    {
+      "ok": false,
+      "name": "inventory: every batch balance equals the sum of its immutable ledger rows"
+    },
+    {
+      "ok": true,
+      "name": "inventory: concurrent picking cannot oversell the last batches"
+    },
+    {
+      "ok": true,
+      "name": "rbac: only florists may post stock movements and named roles may read inventory"
+    }
+  ]
+}

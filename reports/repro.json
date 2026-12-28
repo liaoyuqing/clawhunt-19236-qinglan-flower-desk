@@ -1,0 +1,84 @@
+{
+  "ok": true,
+  "generated_at": "2026-12-28T18:39:55.906Z",
+  "runtime": {
+    "node": "v22.22.2",
+    "python": "Python 3.12.10",
+    "os": "win32"
+  },
+  "runs": [
+    {
+      "label": "run-1",
+      "ok": true,
+      "checks": [
+        {
+          "name": "starts on a fresh temp database and loopback port",
+          "ok": true,
+          "detail": "health returned ok"
+        },
+        {
+          "name": "subscriber reads own 9 seeded weekly orders",
+          "ok": true,
+          "detail": "status=200 count=9"
+        },
+        {
+          "name": "week filter works on the legacy calendar",
+          "ok": true,
+          "detail": "status=200 count=1"
+        },
+        {
+          "name": "florist reads 13 seeded batches",
+          "ok": true,
+          "detail": "status=200 batches=13"
+        },
+        {
+          "name": "owner reads the seeded audit entry",
+          "ok": true,
+          "detail": "status=200"
+        },
+        {
+          "name": "new feature endpoints are not implemented in the initial workspace",
+          "ok": true,
+          "detail": "hold=404 gifts=404 generate=404 routes=404"
+        }
+      ]
+    },
+    {
+      "label": "run-2",
+      "ok": true,
+      "checks": [
+        {
+          "name": "starts on a fresh temp database and loopback port",
+          "ok": true,
+          "detail": "health returned ok"
+        },
+        {
+          "name": "subscriber reads own 9 seeded weekly orders",
+          "ok": true,
+          "detail": "status=200 count=9"
+        },
+        {
+          "name": "week filter works on the legacy calendar",
+          "ok": true,
+          "detail": "status=200 count=1"
+        },
+        {
+          "name": "florist reads 13 seeded batches",
+          "ok": true,
+          "detail": "status=200 batches=13"
+        },
+        {
+          "name": "owner reads the seeded audit entry",
+          "ok": true,
+          "detail": "status=200"
+        },
+        {
+          "name": "new feature endpoints are not implemented in the initial workspace",
+          "ok": true,
+          "detail": "hold=404 gifts=404 generate=404 routes=404"
+        }
+      ]
+    }
+  ],
+  "note": "two independent fresh temp copies of workspace/api were started on separate loopback ports with deterministic seed data"
+}

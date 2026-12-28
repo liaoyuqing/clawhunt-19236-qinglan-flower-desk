@@ -1,0 +1,13 @@
+{
+  "name": "qinglan-verifier",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Independent black-box verifier for the Qinglan flower weekly desk task package",
+  "scripts": {
+    "test": "node run.mjs --suite all --target ../reference"
+  },
+  "devDependencies": {
+    "playwright-core": "1.66.1"
+  }
+}

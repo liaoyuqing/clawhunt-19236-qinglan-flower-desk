@@ -1,0 +1,19 @@
+PASS mutants :: exit=0 detected=9/9
+DETECTED m1-duplicate-generation exit=1 fail=5
+DETECTED m2-hold-ignored exit=1 fail=1
+DETECTED m3-support-can-hold exit=1 fail=2
+DETECTED m4-oversell exit=1 fail=3
+DETECTED m5-waste-no-ledger exit=1 fail=2
+DETECTED m6-driver-reads-other-route exit=1 fail=1
+DETECTED m7-duplicate-signature exit=1 fail=3
+DETECTED m8-gift-leak exit=1 fail=3
+DETECTED m9-denied-not-audited exit=1 fail=2
+mutants detected 9/9
+PASS alt-app api :: exit=0 tests=33 pass=33 fail=0
+# pass 33
+# fail 0
+# cancelled 0
+# skipped 0
+# optional 0
+# duration_ms 45208.6849
+ok=true

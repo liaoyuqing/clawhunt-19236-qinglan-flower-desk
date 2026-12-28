@@ -1,0 +1,78 @@
+target=<variant> | suite=api | files=api-delivery.test.mjs | exit_code=1 | tests=8 | pass=7 | fail=1 | skipped=0 | duration_ms=12646
+
+TAP version 13
+# Subtest: delivery: dispatcher routes only prepared orders, preserves order and can reorder stops
+ok 1 - delivery: dispatcher routes only prepared orders, preserves order and can reorder stops
+  ---
+  duration_ms: 4784.9371
+  type: 'test'
+  ...
+# Subtest: delivery: drivers only see their own routes and cannot read or depart another route
+not ok 2 - delivery: drivers only see their own routes and cannot read or depart another route
+  ---
+  duration_ms: 32.4154
+  type: 'test'
+  location: 'E:\\AI接单\\Clawhunt\\delivery\\work\\19236\\repo\\verify\\tests\\api-delivery.test.mjs:39:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    200 !== 403
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 403
+  actual: 200
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (/E:/AI%E6%8E%A5%E5%8D%95/Clawhunt/delivery/work/19236/repo/verify/tests/api-delivery.test.mjs:48:10)
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: delivery: depart moves prepared orders out for delivery and a second depart is rejected
+ok 3 - delivery: depart moves prepared orders out for delivery and a second depart is rejected
+  ---
+  duration_ms: 123.2664
+  type: 'test'
+  ...
+# Subtest: delivery: signature code is visible only to the subscriber and wrong codes are denied and audited
+ok 4 - delivery: signature code is visible only to the subscriber and wrong codes are denied and audited
+  ---
+  duration_ms: 838.5892
+  type: 'test'
+  ...
+# Subtest: delivery: correct one-time code signs once with only synthetic receipt data
+ok 5 - delivery: correct one-time code signs once with only synthetic receipt data
+  ---
+  duration_ms: 108.8803
+  type: 'test'
+  ...
+# Subtest: delivery: concurrent driver code and subscriber confirmation allow exactly one signature
+ok 6 - delivery: concurrent driver code and subscriber confirmation allow exactly one signature
+  ---
+  duration_ms: 176.7595
+  type: 'test'
+  ...
+# Subtest: delivery: reject and reschedule need reasons; dispatcher redelivers the same weekly order without creating a new one
+ok 7 - delivery: reject and reschedule need reasons; dispatcher redelivers the same weekly order without creating a new one
+  ---
+  duration_ms: 1003.0134
+  type: 'test'
+  ...
+# Subtest: delivery: delivery validation rejects missing confirmation, cross-subscriber confirmation and other drivers
+ok 8 - delivery: delivery validation rejects missing confirmation, cross-subscriber confirmation and other drivers
+  ---
+  duration_ms: 563.4048
+  type: 'test'
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 7
+# fail 1
+# cancelled 0
+# skipped 0
+# optional 0
+# duration_ms 12214.0521
+

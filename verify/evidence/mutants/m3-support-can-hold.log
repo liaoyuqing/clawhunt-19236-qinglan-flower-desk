@@ -1,0 +1,89 @@
+target=<variant> | suite=api | files=api-scheduling.test.mjs | exit_code=1 | tests=7 | pass=5 | fail=2 | skipped=0 | duration_ms=14399
+
+TAP version 13
+# Subtest: schedule: generated orders are unique and idempotent under repeated and concurrent generation
+ok 1 - schedule: generated orders are unique and idempotent under repeated and concurrent generation
+  ---
+  duration_ms: 5869.9224
+  type: 'test'
+  ...
+# Subtest: schedule: pause and skip block generation before cutoff, release restores only before cutoff
+ok 2 - schedule: pause and skip block generation before cutoff, release restores only before cutoff
+  ---
+  duration_ms: 434.5289
+  type: 'test'
+  ...
+# Subtest: schedule: passed cutoff rejects hold changes and never backfills missed weeks
+ok 3 - schedule: passed cutoff rejects hold changes and never backfills missed weeks
+  ---
+  duration_ms: 455.9973
+  type: 'test'
+  ...
+# Subtest: rbac: support cannot create holds, cancel or choose retention on behalf of a subscriber
+not ok 4 - rbac: support cannot create holds, cancel or choose retention on behalf of a subscriber
+  ---
+  duration_ms: 16.2828
+  type: 'test'
+  location: 'E:\\AI接单\\Clawhunt\\delivery\\work\\19236\\repo\\verify\\tests\\api-scheduling.test.mjs:103:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    409 !== 403
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 403
+  actual: 409
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (/E:/AI%E6%8E%A5%E5%8D%95/Clawhunt/delivery/work/19236/repo/verify/tests/api-scheduling.test.mjs:105:10)
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: cancel: subscriber confirmation is mandatory and only future uncut weeks are stopped
+ok 5 - cancel: subscriber confirmation is mandatory and only future uncut weeks are stopped
+  ---
+  duration_ms: 430.5144
+  type: 'test'
+  ...
+# Subtest: retention: display, staff contact and subscriber choice are logged separately without preselection
+ok 6 - retention: display, staff contact and subscriber choice are logged separately without preselection
+  ---
+  duration_ms: 779.9698
+  type: 'test'
+  ...
+# Subtest: audit: log is append-only at the API surface and never stores session tokens
+not ok 7 - audit: log is append-only at the API surface and never stores session tokens
+  ---
+  duration_ms: 49.3021
+  type: 'test'
+  location: 'E:\\AI接单\\Clawhunt\\delivery\\work\\19236\\repo\\verify\\tests\\api-scheduling.test.mjs:185:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The expression evaluated to a falsy value:
+    
+      assert.ok(afterList.body.some((a) => a.outcome === 'denied'))
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (/E:/AI%E6%8E%A5%E5%8D%95/Clawhunt/delivery/work/19236/repo/verify/tests/api-scheduling.test.mjs:203:10)
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 5
+# fail 2
+# cancelled 0
+# skipped 0
+# optional 0
+# duration_ms 12803.1855
+

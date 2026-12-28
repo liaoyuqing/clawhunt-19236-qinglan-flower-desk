@@ -1,0 +1,16 @@
+# bundle check
+generated_at=2026-12-28T18:39:31.343Z
+ok=true
+PASS four-part package files exist :: all required paths present
+PASS initial workspace has no new feature endpoints :: workspace keeps legacy routes only
+PASS reference and alt expose the new endpoints :: schedules, holds, gifts, routes and retention present
+PASS frontend manifests pin exact versions :: reference, workspace, alt-app and verifier manifests use exact versions
+PASS python requirements are pinned :: fastapi==0.115.6, uvicorn==0.32.1, pydantic==2.10.4, pytest==8.3.4, httpx==0.28.1
+PASS verifier lockfile is present :: verify/package-lock.json
+PASS verifier has broad API coverage :: 33 API tests across 5 files
+PASS verifier has real browser interaction tests :: 6 Playwright UI tests
+PASS discrimination set has at least eight defect variants :: 9 variants: m1-duplicate-generation, m2-hold-ignored, m3-support-can-hold, m4-oversell, m5-waste-no-ledger, m6-driver-reads-other-route, m7-duplicate-signature, m8-gift-leak, m9-denied-not-audited
+PASS variant ids are unique :: unique ids 9
+PASS source hygiene scan is clean :: scanned all source, docs, scripts and tests
+PASS verifier dependency lock is generated :: verify/package-lock.json has a packages map
+counts={"api_tests":33,"ui_tests":6,"mutants":9,"required_files":34}

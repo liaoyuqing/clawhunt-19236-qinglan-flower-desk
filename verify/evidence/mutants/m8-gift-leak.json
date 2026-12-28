@@ -1,0 +1,31 @@
+{
+  "suite": "api",
+  "target": "<variant>",
+  "files": [
+    "api-gifts.test.mjs"
+  ],
+  "tests": 4,
+  "pass": 1,
+  "fail": 3,
+  "skipped": 0,
+  "exit_code": 1,
+  "duration_ms": 8212,
+  "cases": [
+    {
+      "ok": true,
+      "name": "gift: designs are original and a subscriber can send a card only for their own undeparted weekly order"
+    },
+    {
+      "ok": false,
+      "name": "gift: recipient sees only cards addressed to them and third parties are denied"
+    },
+    {
+      "ok": false,
+      "name": "gift: sent cards are immutable, revoke hides them and resend creates a new card linked to the old one"
+    },
+    {
+      "ok": false,
+      "name": "gift: after departure neither new cards nor resends are accepted, and audit exposes no message content or session token"
+    }
+  ]
+}

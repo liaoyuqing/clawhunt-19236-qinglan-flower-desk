@@ -1,0 +1,64 @@
+{
+  "ok": true,
+  "generated_at": "2026-12-28T18:41:43.561Z",
+  "code_license": "MIT",
+  "data_license": "CC-BY-4.0",
+  "direct_dependencies": 13,
+  "checks": [
+    {
+      "name": "code license is MIT",
+      "ok": true,
+      "detail": "LICENSE"
+    },
+    {
+      "name": "task prose, data and assets are CC-BY-4.0",
+      "ok": true,
+      "detail": "LICENSE-DATA"
+    },
+    {
+      "name": "provenance explains authorship and generation",
+      "ok": true,
+      "detail": "rights/PROVENANCE.md"
+    },
+    {
+      "name": "provenance covers AI training and modification rights",
+      "ok": true,
+      "detail": "rights/PROVENANCE.md"
+    },
+    {
+      "name": "provenance states synthetic data and no real credentials or privacy",
+      "ok": true,
+      "detail": "rights/PROVENANCE.md"
+    },
+    {
+      "name": "provenance records dependency licenses and change history",
+      "ok": true,
+      "detail": "rights/PROVENANCE.md"
+    },
+    {
+      "name": "root provenance points to the authoritative document",
+      "ok": true,
+      "detail": "PROVENANCE.md"
+    },
+    {
+      "name": "third-party list covers every direct dependency",
+      "ok": true,
+      "detail": "13 direct dependencies listed"
+    },
+    {
+      "name": "third-party licenses are mapped to each dependency",
+      "ok": true,
+      "detail": "MIT, BSD and Apache-2.0 notices present"
+    },
+    {
+      "name": "no credential, token or environment files are shipped",
+      "ok": true,
+      "detail": "no secret-shaped files or token literals"
+    },
+    {
+      "name": "no real production data is bundled",
+      "ok": true,
+      "detail": "all data is generated on first start from the synthetic seed"
+    }
+  ]
+}

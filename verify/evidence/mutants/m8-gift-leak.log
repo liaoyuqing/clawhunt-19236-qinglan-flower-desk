@@ -1,0 +1,88 @@
+target=<variant> | suite=api | files=api-gifts.test.mjs | exit_code=1 | tests=4 | pass=1 | fail=3 | skipped=0 | duration_ms=8212
+
+TAP version 13
+# Subtest: gift: designs are original and a subscriber can send a card only for their own undeparted weekly order
+ok 1 - gift: designs are original and a subscriber can send a card only for their own undeparted weekly order
+  ---
+  duration_ms: 2460.665
+  type: 'test'
+  ...
+# Subtest: gift: recipient sees only cards addressed to them and third parties are denied
+not ok 2 - gift: recipient sees only cards addressed to them and third parties are denied
+  ---
+  duration_ms: 42.116
+  type: 'test'
+  location: 'E:\\AI接单\\Clawhunt\\delivery\\work\\19236\\repo\\verify\\tests\\api-gifts.test.mjs:44:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    200 !== 403
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 403
+  actual: 200
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (/E:/AI%E6%8E%A5%E5%8D%95/Clawhunt/delivery/work/19236/repo/verify/tests/api-gifts.test.mjs:54:10)
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: gift: sent cards are immutable, revoke hides them and resend creates a new card linked to the old one
+not ok 3 - gift: sent cards are immutable, revoke hides them and resend creates a new card linked to the old one
+  ---
+  duration_ms: 67.2999
+  type: 'test'
+  location: 'E:\\AI接单\\Clawhunt\\delivery\\work\\19236\\repo\\verify\\tests\\api-gifts.test.mjs:64:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    200 !== 403
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 403
+  actual: 200
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (/E:/AI%E6%8E%A5%E5%8D%95/Clawhunt/delivery/work/19236/repo/verify/tests/api-gifts.test.mjs:75:10)
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: gift: after departure neither new cards nor resends are accepted, and audit exposes no message content or session token
+not ok 4 - gift: after departure neither new cards nor resends are accepted, and audit exposes no message content or session token
+  ---
+  duration_ms: 103.1799
+  type: 'test'
+  location: 'E:\\AI接单\\Clawhunt\\delivery\\work\\19236\\repo\\verify\\tests\\api-gifts.test.mjs:100:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The expression evaluated to a falsy value:
+    
+      assert.ok(audit.body.some((a) => a.action === 'gift.resend' && a.request_id === 'gift-resend-1'))
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (/E:/AI%E6%8E%A5%E5%8D%95/Clawhunt/delivery/work/19236/repo/verify/tests/api-gifts.test.mjs:120:10)
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 1
+# fail 3
+# cancelled 0
+# skipped 0
+# optional 0
+# duration_ms 7588.1903
+

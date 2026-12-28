@@ -1,0 +1,14 @@
+# rights check
+generated_at=2026-12-28T18:41:43.561Z
+ok=true
+PASS code license is MIT :: LICENSE
+PASS task prose, data and assets are CC-BY-4.0 :: LICENSE-DATA
+PASS provenance explains authorship and generation :: rights/PROVENANCE.md
+PASS provenance covers AI training and modification rights :: rights/PROVENANCE.md
+PASS provenance states synthetic data and no real credentials or privacy :: rights/PROVENANCE.md
+PASS provenance records dependency licenses and change history :: rights/PROVENANCE.md
+PASS root provenance points to the authoritative document :: PROVENANCE.md
+PASS third-party list covers every direct dependency :: 13 direct dependencies listed
+PASS third-party licenses are mapped to each dependency :: MIT, BSD and Apache-2.0 notices present
+PASS no credential, token or environment files are shipped :: no secret-shaped files or token literals
+PASS no real production data is bundled :: all data is generated on first start from the synthetic seed

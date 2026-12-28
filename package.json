@@ -1,0 +1,15 @@
+{
+  "name": "qinglan-19236-task-package",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Qinglan flower weekly desk: a synthetic FastAPI + React functional-development benchmark task package",
+  "scripts": {
+    "check:bundle": "node scripts/check-bundle.mjs",
+    "check:repro": "node scripts/check-repro.mjs",
+    "check:acceptance": "node scripts/check-acceptance.mjs",
+    "check:discrimination": "node scripts/check-discrimination.mjs",
+    "check:rights": "node scripts/check-rights.mjs",
+    "check:all": "npm run check:bundle && npm run check:repro && npm run check:rights && npm run check:acceptance && npm run check:discrimination"
+  }
+}

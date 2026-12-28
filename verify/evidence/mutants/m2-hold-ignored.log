@@ -1,0 +1,72 @@
+target=<variant> | suite=api | files=api-scheduling.test.mjs | exit_code=1 | tests=7 | pass=6 | fail=1 | skipped=0 | duration_ms=15706
+
+TAP version 13
+# Subtest: schedule: generated orders are unique and idempotent under repeated and concurrent generation
+ok 1 - schedule: generated orders are unique and idempotent under repeated and concurrent generation
+  ---
+  duration_ms: 7773.2995
+  type: 'test'
+  ...
+# Subtest: schedule: pause and skip block generation before cutoff, release restores only before cutoff
+not ok 2 - schedule: pause and skip block generation before cutoff, release restores only before cutoff
+  ---
+  duration_ms: 569.4624
+  type: 'test'
+  location: 'E:\\AI接单\\Clawhunt\\delivery\\work\\19236\\repo\\verify\\tests\\api-scheduling.test.mjs:51:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    1 !== 0
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 0
+  actual: 1
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (/E:/AI%E6%8E%A5%E5%8D%95/Clawhunt/delivery/work/19236/repo/verify/tests/api-scheduling.test.mjs:63:10)
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: schedule: passed cutoff rejects hold changes and never backfills missed weeks
+ok 3 - schedule: passed cutoff rejects hold changes and never backfills missed weeks
+  ---
+  duration_ms: 423.5105
+  type: 'test'
+  ...
+# Subtest: rbac: support cannot create holds, cancel or choose retention on behalf of a subscriber
+ok 4 - rbac: support cannot create holds, cancel or choose retention on behalf of a subscriber
+  ---
+  duration_ms: 190.3238
+  type: 'test'
+  ...
+# Subtest: cancel: subscriber confirmation is mandatory and only future uncut weeks are stopped
+ok 5 - cancel: subscriber confirmation is mandatory and only future uncut weeks are stopped
+  ---
+  duration_ms: 573.4883
+  type: 'test'
+  ...
+# Subtest: retention: display, staff contact and subscriber choice are logged separately without preselection
+ok 6 - retention: display, staff contact and subscriber choice are logged separately without preselection
+  ---
+  duration_ms: 437.2474
+  type: 'test'
+  ...
+# Subtest: audit: log is append-only at the API surface and never stores session tokens
+ok 7 - audit: log is append-only at the API surface and never stores session tokens
+  ---
+  duration_ms: 39.1154
+  type: 'test'
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 6
+# fail 1
+# cancelled 0
+# skipped 0
+# optional 0
+# duration_ms 15034.2276
+

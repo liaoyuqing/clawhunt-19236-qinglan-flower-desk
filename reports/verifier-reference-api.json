@@ -1,0 +1,151 @@
+{
+  "suite": "api",
+  "target": "reference",
+  "files": [
+    "api-baseline.test.mjs",
+    "api-delivery.test.mjs",
+    "api-gifts.test.mjs",
+    "api-inventory.test.mjs",
+    "api-scheduling.test.mjs"
+  ],
+  "tests": 33,
+  "pass": 33,
+  "fail": 0,
+  "skipped": 0,
+  "exit_code": 0,
+  "duration_ms": 45328,
+  "cases": [
+    {
+      "ok": true,
+      "name": "baseline: health is public and protected endpoints demand a session"
+    },
+    {
+      "ok": true,
+      "name": "baseline: login, me and logout keep the legacy session flow"
+    },
+    {
+      "ok": true,
+      "name": "baseline: plans and meta remain readable for every role"
+    },
+    {
+      "ok": true,
+      "name": "baseline: weekly calendar lists 54 seeded orders and subscribers only see their own"
+    },
+    {
+      "ok": true,
+      "name": "baseline: order detail is readable by its owner and denied to another subscriber"
+    },
+    {
+      "ok": true,
+      "name": "baseline: read-only inventory keeps batches and marks expired or blocked stock unusable"
+    },
+    {
+      "ok": true,
+      "name": "baseline: audit query is owner-only and starts from the seed entry"
+    },
+    {
+      "ok": true,
+      "name": "delivery: dispatcher routes only prepared orders, preserves order and can reorder stops"
+    },
+    {
+      "ok": true,
+      "name": "delivery: drivers only see their own routes and cannot read or depart another route"
+    },
+    {
+      "ok": true,
+      "name": "delivery: depart moves prepared orders out for delivery and a second depart is rejected"
+    },
+    {
+      "ok": true,
+      "name": "delivery: signature code is visible only to the subscriber and wrong codes are denied and audited"
+    },
+    {
+      "ok": true,
+      "name": "delivery: correct one-time code signs once with only synthetic receipt data"
+    },
+    {
+      "ok": true,
+      "name": "delivery: concurrent driver code and subscriber confirmation allow exactly one signature"
+    },
+    {
+      "ok": true,
+      "name": "delivery: reject and reschedule need reasons; dispatcher redelivers the same weekly order without creating a new one"
+    },
+    {
+      "ok": true,
+      "name": "delivery: delivery validation rejects missing confirmation, cross-subscriber confirmation and other drivers"
+    },
+    {
+      "ok": true,
+      "name": "gift: designs are original and a subscriber can send a card only for their own undeparted weekly order"
+    },
+    {
+      "ok": true,
+      "name": "gift: recipient sees only cards addressed to them and third parties are denied"
+    },
+    {
+      "ok": true,
+      "name": "gift: sent cards are immutable, revoke hides them and resend creates a new card linked to the old one"
+    },
+    {
+      "ok": true,
+      "name": "gift: after departure neither new cards nor resends are accepted, and audit exposes no message content or session token"
+    },
+    {
+      "ok": true,
+      "name": "inventory: picking deducts expiry-first and the same weekly order posts only once"
+    },
+    {
+      "ok": true,
+      "name": "inventory: insufficient stock rolls back the whole pick and lists every missing item"
+    },
+    {
+      "ok": true,
+      "name": "inventory: waste and adjustment require a reason, append ledger rows and never rewrite history"
+    },
+    {
+      "ok": true,
+      "name": "inventory: fresh inbound makes a blocked-by-stock order pickable, while expired and blocked batches stay excluded"
+    },
+    {
+      "ok": true,
+      "name": "inventory: every batch balance equals the sum of its immutable ledger rows"
+    },
+    {
+      "ok": true,
+      "name": "inventory: concurrent picking cannot oversell the last batches"
+    },
+    {
+      "ok": true,
+      "name": "rbac: only florists may post stock movements and named roles may read inventory"
+    },
+    {
+      "ok": true,
+      "name": "schedule: generated orders are unique and idempotent under repeated and concurrent generation"
+    },
+    {
+      "ok": true,
+      "name": "schedule: pause and skip block generation before cutoff, release restores only before cutoff"
+    },
+    {
+      "ok": true,
+      "name": "schedule: passed cutoff rejects hold changes and never backfills missed weeks"
+    },
+    {
+      "ok": true,
+      "name": "rbac: support cannot create holds, cancel or choose retention on behalf of a subscriber"
+    },
+    {
+      "ok": true,
+      "name": "cancel: subscriber confirmation is mandatory and only future uncut weeks are stopped"
+    },
+    {
+      "ok": true,
+      "name": "retention: display, staff contact and subscriber choice are logged separately without preselection"
+    },
+    {
+      "ok": true,
+      "name": "audit: log is append-only at the API surface and never stores session tokens"
+    }
+  ]
+}

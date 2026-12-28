@@ -1,0 +1,34 @@
+{
+  "ok": true,
+  "generated_at": "2026-12-28T18:44:00.566Z",
+  "target": "reference",
+  "runs": [
+    {
+      "suite": "api",
+      "ok": true,
+      "exit_code": 0,
+      "tests": 33,
+      "pass": 33,
+      "fail": 0,
+      "log": "evidence/verifier-reference-api.log",
+      "json": "reports/verifier-reference-api.json",
+      "tail": "# skipped 0\n# optional 0\n# duration_ms 45011.581"
+    },
+    {
+      "suite": "ui",
+      "ok": true,
+      "exit_code": 0,
+      "tests": 6,
+      "pass": 6,
+      "fail": 0,
+      "log": "evidence/verifier-reference-ui.log",
+      "json": "reports/verifier-reference-ui.json",
+      "tail": "# skipped 0\n# optional 0\n# duration_ms 60435.4056"
+    }
+  ],
+  "summary": {
+    "tests": 39,
+    "pass": 39,
+    "fail": 0
+  }
+}

@@ -1,0 +1,162 @@
+{
+  "ok": true,
+  "generated_at": "2026-12-28T18:47:12.178Z",
+  "mutants": {
+    "ok": true,
+    "exit_code": 0,
+    "summary_file": "verify/evidence/mutants/summary.json",
+    "summary": {
+      "target": "reference",
+      "total": 9,
+      "detected": 9,
+      "all_detected": true,
+      "mutants": [
+        {
+          "id": "m1-duplicate-generation",
+          "defect": "remove the subscriber/week unique constraint and always INSERT on generation",
+          "files": [
+            "api-scheduling.test.mjs"
+          ],
+          "exit_code": 1,
+          "tests": 7,
+          "pass": 2,
+          "fail": 5,
+          "detected": true,
+          "setup_error": null,
+          "log": "evidence\\mutants\\m1-duplicate-generation.log",
+          "summary": "evidence\\mutants\\m1-duplicate-generation.json"
+        },
+        {
+          "id": "m2-hold-ignored",
+          "defect": "generation ignores pause/skip holds and issues orders for held weeks",
+          "files": [
+            "api-scheduling.test.mjs"
+          ],
+          "exit_code": 1,
+          "tests": 7,
+          "pass": 6,
+          "fail": 1,
+          "detected": true,
+          "setup_error": null,
+          "log": "evidence\\mutants\\m2-hold-ignored.log",
+          "summary": "evidence\\mutants\\m2-hold-ignored.json"
+        },
+        {
+          "id": "m3-support-can-hold",
+          "defect": "support is allowed to create a pause/skip hold on behalf of a subscriber",
+          "files": [
+            "api-scheduling.test.mjs"
+          ],
+          "exit_code": 1,
+          "tests": 7,
+          "pass": 5,
+          "fail": 2,
+          "detected": true,
+          "setup_error": null,
+          "log": "evidence\\mutants\\m3-support-can-hold.log",
+          "summary": "evidence\\mutants\\m3-support-can-hold.json"
+        },
+        {
+          "id": "m4-oversell",
+          "defect": "pick path drops shortage and conditional stock guard so concurrent picks oversell and go negative",
+          "files": [
+            "api-inventory.test.mjs"
+          ],
+          "exit_code": 1,
+          "tests": 7,
+          "pass": 4,
+          "fail": 3,
+          "detected": true,
+          "setup_error": null,
+          "log": "evidence\\mutants\\m4-oversell.log",
+          "summary": "evidence\\mutants\\m4-oversell.json"
+        },
+        {
+          "id": "m5-waste-no-ledger",
+          "defect": "waste changes the batch balance without appending a stock ledger row",
+          "files": [
+            "api-inventory.test.mjs"
+          ],
+          "exit_code": 1,
+          "tests": 7,
+          "pass": 5,
+          "fail": 2,
+          "detected": true,
+          "setup_error": null,
+          "log": "evidence\\mutants\\m5-waste-no-ledger.log",
+          "summary": "evidence\\mutants\\m5-waste-no-ledger.json"
+        },
+        {
+          "id": "m6-driver-reads-other-route",
+          "defect": "route detail omits the driver ownership check",
+          "files": [
+            "api-delivery.test.mjs"
+          ],
+          "exit_code": 1,
+          "tests": 8,
+          "pass": 7,
+          "fail": 1,
+          "detected": true,
+          "setup_error": null,
+          "log": "evidence\\mutants\\m6-driver-reads-other-route.log",
+          "summary": "evidence\\mutants\\m6-driver-reads-other-route.json"
+        },
+        {
+          "id": "m7-duplicate-signature",
+          "defect": "delivery drops the one-time state guard and upserts receipts so a weekly order can be signed twice",
+          "files": [
+            "api-delivery.test.mjs"
+          ],
+          "exit_code": 1,
+          "tests": 8,
+          "pass": 5,
+          "fail": 3,
+          "detected": true,
+          "setup_error": null,
+          "log": "evidence\\mutants\\m7-duplicate-signature.log",
+          "summary": "evidence\\mutants\\m7-duplicate-signature.json"
+        },
+        {
+          "id": "m8-gift-leak",
+          "defect": "gift card detail drops recipient/status visibility checks",
+          "files": [
+            "api-gifts.test.mjs"
+          ],
+          "exit_code": 1,
+          "tests": 4,
+          "pass": 1,
+          "fail": 3,
+          "detected": true,
+          "setup_error": null,
+          "log": "evidence\\mutants\\m8-gift-leak.log",
+          "summary": "evidence\\mutants\\m8-gift-leak.json"
+        },
+        {
+          "id": "m9-denied-not-audited",
+          "defect": "authorization denials return 403 but leave no audit entry",
+          "files": [
+            "api-scheduling.test.mjs"
+          ],
+          "exit_code": 1,
+          "tests": 7,
+          "pass": 5,
+          "fail": 2,
+          "detected": true,
+          "setup_error": null,
+          "log": "evidence\\mutants\\m9-denied-not-audited.log",
+          "summary": "evidence\\mutants\\m9-denied-not-audited.json"
+        }
+      ]
+    }
+  },
+  "alt": {
+    "ok": true,
+    "exit_code": 0,
+    "target": "alt-app",
+    "log": "evidence/verifier-alt-api.log",
+    "json": "reports/verifier-alt-api.json",
+    "tests": 33,
+    "pass": 33,
+    "fail": 0
+  }
+}
