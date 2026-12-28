@@ -15,10 +15,12 @@ function copyTree(from, to) {
 function apply(dir, patches) {
   for (const p of patches) {
     const file = path.join(dir, p.file);
-    const text = fs.readFileSync(file, 'utf8');
-    const count = text.split(p.find).length - 1;
+    const text = fs.readFileSync(file, 'utf8').replace(/\r\n/g, '\n');
+    const find = p.find.replace(/\r\n/g, '\n');
+    const repl = p.replace.replace(/\r\n/g, '\n');
+    const count = text.split(find).length - 1;
     if (count !== 1) throw new Error('mutant patch expected exactly one match in ' + p.file + ', got ' + count);
-    fs.writeFileSync(file, text.replace(p.find, p.replace), 'utf8');
+    fs.writeFileSync(file, text.replace(find, repl), 'utf8');
   }
 }
 const results = [];
