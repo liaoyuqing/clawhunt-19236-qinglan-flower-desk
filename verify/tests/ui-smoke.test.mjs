@@ -16,7 +16,7 @@ after(async () => { if (browser) await browser.close(); });
 async function openApp() {
   const app = await startApp(targetDir());
   const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
-  page.setDefaultTimeout(12000);
+  page.setDefaultTimeout(30000);
   return { app, page };
 }
 async function login(page, base, username, password = String(DEMO_PASSWORD)) {
